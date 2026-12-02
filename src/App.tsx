@@ -1,22 +1,33 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Award,
+  BookOpen,
   ClipboardCheck,
   ChevronLeft,
   ChevronRight,
   Globe,
   Moon,
+  Play,
   SlidersHorizontal,
   Sun,
 } from 'lucide-react';
-import { DEFAULT_BUILDING_INPUT, TEACHING_SCENARIOS, runTbdy2018 } from './engine';
+import {
+  DEFAULT_BUILDING_INPUT,
+  TEACHING_SCENARIOS,
+  buildHandCalcSteps,
+  runTbdy2018,
+} from './engine';
 import type { BuildingInput } from './engine';
 import { PHASES_META, STEPS_META, UI_TEXT } from './i18n/translations';
 import type { Lang } from './i18n/translations';
+import { buildWalkthroughScenes } from './data/walkthroughScenes';
 import { ParameterPanel } from './components/ParameterPanel';
 import { ReportModal } from './components/ReportModal';
 import { ConceptQuiz } from './components/ConceptQuiz';
 import { TeachingBriefCard } from './components/TeachingBriefCard';
+import { HandCalcCard } from './components/HandCalcCard';
+import { HandCalcWorkbookModal } from './components/HandCalcWorkbookModal';
+import { WalkthroughPlayer } from './components/WalkthroughPlayer';
 import { Step1Hazard } from './components/steps/Step1Hazard';
 import { Step2Spectrum } from './components/steps/Step2Spectrum';
 import { Step3Classification } from './components/steps/Step3Classification';
@@ -42,6 +53,17 @@ export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [showParams, setShowParams] = useState<boolean>(true);
   const [reportOpen, setReportOpen] = useState<boolean>(false);
+  const [workbookOpen, setWorkbookOpen] = useState<boolean>(false);
+  const [tourOpen, setTourOpen] = useState<boolean>(false);
+  const [tourSceneIndex, setTourSceneIndex] = useState<number>(0);
+  const [solvedHandCalcs, setSolvedHandCalcs] = useState<number[]>(() => {
+    try {
+      const saved = localStorage.getItem('tbdy2018_handcalc_solved');
+      return saved ? (JSON.parse(saved) as number[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [masteredSteps, setMasteredSteps] = useState<number[]>(() => {
     try {
       const saved = localStorage.getItem('tbdy2018_mastered_steps');
@@ -50,6 +72,19 @@ export function App() {
       return [];
     }
   });
+
+  const markHandCalcSolved = (stepId: number) => {
+    setSolvedHandCalcs((prev) => {
+      if (prev.includes(stepId)) return prev;
+      const next = [...prev, stepId];
+      try {
+        localStorage.setItem('tbdy2018_handcalc_solved', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const markMastered = (stepId: number) => {
     setMasteredSteps((prev) => {
@@ -77,6 +112,19 @@ export function App() {
   }, [lang]);
 
   const result = useMemo(() => runTbdy2018(input), [input]);
+  const handCalcSheets = useMemo(() => buildHandCalcSteps(result), [result]);
+  const walkthroughScenes = useMemo(
+    () => buildWalkthroughScenes(result, lang),
+    [result, lang]
+  );
+  const currentHandCalc =
+    handCalcSheets.find((s) => s.step === activeStep) ?? handCalcSheets[0];
+
+  const startTourAtStep = (stepId: number) => {
+    const idx = walkthroughScenes.findIndex((sc) => sc.step === stepId);
+    setTourSceneIndex(idx >= 0 ? idx : 0);
+    setTourOpen(true);
+  };
   const t = UI_TEXT[lang];
   const isTr = lang === 'tr';
   const currentMeta = STEPS_META.find((s) => s.id === activeStep) ?? STEPS_META[0];
@@ -165,6 +213,28 @@ export function App() {
         </div>
 
         <div className="topbar-actions">
+          <button
+            type="button"
+            className="btn btn-sm btn-primary"
+            onClick={() => {
+              if (tourOpen) {
+                setTourOpen(false);
+              } else {
+                setTourSceneIndex(0);
+                setTourOpen(true);
+              }
+            }}
+          >
+            <Play size={13} /> {t.guidedTour}
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setWorkbookOpen(true)}
+          >
+            <BookOpen size={14} /> {t.handCalc}
+            <span className="badge badge-clause">{solvedHandCalcs.length}/16</span>
+          </button>
           <span
             className="badge badge-clause"
             title={isTr ? 'Tamamlanan Adım Kavram Testleri' : 'Mastered Step Quizzes'}
@@ -246,8 +316,8 @@ export function App() {
         </nav>
 
         {/* Center Stage */}
-        <main className="main-stage">
-          <div className="step-header">
+        <main className={`main-stage ${tourOpen ? 'tour-active' : ''}`}>
+          <div className="step-header" data-tour="header">
             <div>
               <div className="step-kicker">
                 {isTr ? `ADIM ${currentMeta.id} / 16` : `STEP ${currentMeta.id} OF 16`} · {currentMeta.clause}
@@ -257,17 +327,30 @@ export function App() {
               </h1>
               <p className="step-lead">{isTr ? currentMeta.leadTr : currentMeta.leadEn}</p>
             </div>
-            <span className={`badge badge-${result.stepStatuses[activeStep] ?? 'pass'}`}>
-              {result.stepStatuses[activeStep] === 'pass'
-                ? t.pass
-                : result.stepStatuses[activeStep] === 'warn'
-                  ? t.warn
-                  : t.fail}
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+              <button
+                type="button"
+                className="btn btn-sm no-print"
+                onClick={() => startTourAtStep(activeStep)}
+                title={isTr ? 'Bu adımı video gibi anlat' : 'Narrate this step'}
+              >
+                <Play size={12} /> {t.explainThisStep}
+              </button>
+              <span className={`badge badge-${result.stepStatuses[activeStep] ?? 'pass'}`}>
+                {result.stepStatuses[activeStep] === 'pass'
+                  ? t.pass
+                  : result.stepStatuses[activeStep] === 'warn'
+                    ? t.warn
+                    : t.fail}
+              </span>
+            </div>
           </div>
 
-          <TeachingBriefCard step={activeStep} lang={lang} />
+          <div data-tour="guide">
+            <TeachingBriefCard step={activeStep} lang={lang} />
+          </div>
 
+          <div data-tour="stage" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {activeStep === 1 && (
             <Step1Hazard input={input} onChange={handleInputChange} result={result} lang={lang} />
           )}
@@ -316,14 +399,27 @@ export function App() {
           {activeStep === 16 && (
             <Step16TimberStructures input={input} onChange={handleInputChange} result={result} lang={lang} />
           )}
+          </div>
 
-          <ConceptQuiz
-            key={activeStep}
-            step={activeStep}
-            lang={lang}
-            solved={masteredSteps.includes(activeStep)}
-            onCorrect={() => markMastered(activeStep)}
-          />
+          <div data-tour="handcalc">
+            <HandCalcCard
+              sheet={currentHandCalc}
+              lang={lang}
+              solved={solvedHandCalcs.includes(activeStep)}
+              onSolved={() => markHandCalcSolved(activeStep)}
+              onOpenWorkbook={() => setWorkbookOpen(true)}
+            />
+          </div>
+
+          <div data-tour="quiz">
+            <ConceptQuiz
+              key={activeStep}
+              step={activeStep}
+              lang={lang}
+              solved={masteredSteps.includes(activeStep)}
+              onCorrect={() => markMastered(activeStep)}
+            />
+          </div>
 
           <div className="step-footer-nav">
             <button
@@ -360,6 +456,26 @@ export function App() {
         result={result}
         masteredCount={masteredSteps.length}
         onJumpStep={(step) => setActiveStep(step)}
+        lang={lang}
+      />
+
+      <HandCalcWorkbookModal
+        open={workbookOpen}
+        onClose={() => setWorkbookOpen(false)}
+        sheets={handCalcSheets}
+        result={result}
+        solvedSteps={solvedHandCalcs}
+        onJumpStep={(step) => setActiveStep(step)}
+        lang={lang}
+      />
+
+      <WalkthroughPlayer
+        open={tourOpen}
+        scenes={walkthroughScenes}
+        sceneIndex={tourSceneIndex}
+        onSceneChange={setTourSceneIndex}
+        onNavigateStep={(step) => setActiveStep(step)}
+        onClose={() => setTourOpen(false)}
         lang={lang}
       />
     </div>

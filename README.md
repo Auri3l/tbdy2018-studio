@@ -1,6 +1,13 @@
 # TBDY 2018 Stüdyosu
 
+**Canlı Uygulama:** https://auri3l.github.io/tbdy2018-studio/
+
 Türkiye Bina Deprem Yönetmeliği (**TBDY 2018**), **TS 500**, **TS EN 206**, **TS EN 13670** ve **TS EN 1995** esaslarına göre betonarme, çelik ve ahşap yapıların deprem hesabını, tasarımını, şantiye uygulamasını, bakımını ve hasar tespitini adım adım öğreten etkileşimli mühendislik uygulaması.
+
+## Öne Çıkan Eğitim Özellikleri
+
+- **El Hesabı Modülü & Sınav Defteri (`El Hesabı`):** Tüm 16 adım için kağıt-kalem ve hesap makinesiyle takip edilebilen ara adım türetmeleri, **Çözümü Gizle** modu, ±%3 toleranslı **Kendin Hesapla** doğrulama kutuları ve yazdırılabilir **16 Adımlık Sınav Kağıdı / El Hesabı Defteri**.
+- **Video Gibi Anlatım (`Ders Modu`):** Seçili binanın canlı hesaplanan değerlerini okuyan sesli (Web Speech API `tr-TR` / `en-US`) ve altyazılı 19 sahnelik adım adım ders oynatıcısı; aktif görsel/formül üzerinde otomatik kaydırma ve vurgulama.
 
 ## Kapsam (5 Faz · 16 Adım)
 

@@ -83,7 +83,7 @@ export function runTbdy2018(input: BuildingInput): TbdyCalculationResult {
   ];
 
   const stepStatuses: Record<number, CheckStatus> = {};
-  for (let step = 1; step <= 14; step++) {
+  for (let step = 1; step <= 16; step++) {
     const stepChecks = allChecks.filter((c) => c.step === step);
     stepStatuses[step] = stepChecks.length > 0 ? aggregateStatus(stepChecks) : 'pass';
   }
@@ -113,3 +113,4 @@ export * from './siteLifecycle';
 export * from './damageAssessment';
 export * from './steelDesign';
 export * from './timberDesign';
+export * from './handCalc';

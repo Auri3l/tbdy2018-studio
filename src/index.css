@@ -738,3 +738,346 @@ body {
     color: #000;
   }
 }
+
+/* =========================================================
+   Hand Calculation Ruled Pad (.ruled-pad)
+   ========================================================= */
+.ruled-pad {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--warn);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ruled-pad-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.ruled-pad-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--grid-line) 28px
+  );
+}
+
+.givens-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 7px;
+}
+
+.givens-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--warn);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.given-chip {
+  font-size: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  color: var(--text-secondary);
+}
+
+.ruled-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ruled-line {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+@media (max-width: 720px) {
+  .ruled-line {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+  .ruled-line-res {
+    grid-column: 2;
+  }
+}
+
+.ruled-line-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--warn);
+}
+
+.ruled-line-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ruled-line-desc {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ruled-line-math {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-x: auto;
+}
+
+.blind-placeholder,
+.exam-blank-line {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
+.handcalc-practice {
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.handcalc-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.handcalc-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.handcalc-input {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 6px 10px;
+  font-size: 13px;
+  width: 170px;
+  outline: none;
+}
+
+.handcalc-unit {
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border);
+}
+
+.handcalc-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.handcalc-feedback.pass {
+  background: var(--pass-soft);
+  color: var(--pass);
+  border: 1px solid var(--pass);
+}
+
+.handcalc-feedback.fail {
+  background: var(--fail-soft);
+  color: var(--fail);
+  border: 1px solid var(--fail);
+}
+
+.workbook-sheet {
+  page-break-inside: avoid;
+}
+
+/* =========================================================
+   Guided Walkthrough Player ("Video Gibi Anlat")
+   ========================================================= */
+.main-stage.tour-active {
+  padding-bottom: 240px;
+}
+
+@keyframes tourPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 24px rgba(59, 130, 246, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--cyan), 0 0 34px rgba(34, 211, 238, 0.45);
+  }
+}
+
+.tour-spotlight {
+  border-radius: 10px;
+  animation: tourPulse 1.8s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+.walkthrough-dock {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(860px, calc(100vw - 28px));
+  z-index: 55;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.walkthrough-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.live-dot.playing {
+  background: var(--pass);
+  box-shadow: 0 0 10px var(--pass);
+}
+
+.walkthrough-subtitle {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.walkthrough-takeaway {
+  font-size: 12px;
+  color: var(--cyan);
+}
+
+.walkthrough-scrubber {
+  display: grid;
+  grid-template-columns: repeat(19, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.scrubber-seg {
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  background: var(--border);
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+
+.scrubber-seg.past {
+  background: var(--accent);
+}
+
+.scrubber-seg.current {
+  background: var(--border-strong);
+}
+
+.scrubber-fill {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  transition: width 0.1s linear;
+}
+
+.walkthrough-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.speed-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.speed-pill {
+  border: none;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.speed-pill.active {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+@media print {
+  .walkthrough-dock {
+    display: none !important;
+  }
+  .ruled-pad-body {
+    background-image: none;
+  }
+}

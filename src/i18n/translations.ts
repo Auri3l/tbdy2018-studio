@@ -226,6 +226,9 @@ export const UI_TEXT = {
     scenarioLabel: 'What-If Scenarios:',
     auditTitle: 'TBDY 2018 Compliance Audit Summary',
     jumpToStep: 'Go to Step',
+    handCalc: 'Hand Calcs',
+    guidedTour: 'Guided Walkthrough',
+    explainThisStep: 'Narrate Step',
   },
   tr: {
     appTitle: 'TBDY 2018 Stüdyosu',
@@ -249,5 +252,8 @@ export const UI_TEXT = {
     scenarioLabel: 'Senaryolar:',
     auditTitle: 'TBDY 2018 Uygunluk Denetim Özeti',
     jumpToStep: 'Adıma Git',
+    handCalc: 'El Hesabı',
+    guidedTour: 'Video Gibi Anlat',
+    explainThisStep: 'Bu Adımı Anlat',
   },
 } as const;

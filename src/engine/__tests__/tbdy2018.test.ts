@@ -6,6 +6,7 @@ import {
   FS_BREAKPOINTS,
   FS_TABLE,
   TEACHING_SCENARIOS,
+  buildHandCalcSteps,
   computeChapter15Sampling,
   computeSpectrumParams,
   evalRa,
@@ -23,6 +24,7 @@ import {
   runTbdy2018,
 } from '../index';
 import { determineBYS, determineDTS } from '../classification';
+import { buildWalkthroughScenes } from '../../data/walkthroughScenes';
 
 describe('TBDY 2018 Hazard & Spectrum Engine (Chapter 2)', () => {
   it('interpolates Table 2.1 and Table 2.2 accurately and clamps boundaries', () => {
@@ -341,5 +343,45 @@ describe('Chapter 9 Steel & Chapter 12 Timber Designs', () => {
       bysTimber: 8,
     });
     expect(timGypsum.checks.find((c) => c.id === 'tim-sheath')?.status).toBe('fail');
+  });
+});
+
+describe('Hand Calculation Module & Guided Walkthrough Scenes', () => {
+  it('generates 16 complete hand-calculation sheets with consistent live values', () => {
+    const res = runTbdy2018(DEFAULT_BUILDING_INPUT);
+    const sheets = buildHandCalcSteps(res);
+
+    expect(sheets).toHaveLength(16);
+    sheets.forEach((s, idx) => {
+      expect(s.step).toBe(idx + 1);
+      expect(s.givens.length).toBeGreaterThan(0);
+      expect(s.lines.length).toBeGreaterThan(0);
+      expect(Number.isFinite(s.practice.expectedValue)).toBe(true);
+      expect(s.practice.expectedValue).toBeGreaterThan(0);
+    });
+
+    // Spot check numerical consistency with engine outputs
+    expect(sheets[0].practice.expectedValue).toBeCloseTo(res.hazard.dd2.sds, 6);
+    expect(sheets[1].practice.expectedValue).toBeCloseTo(res.hazard.dd2.tb, 6);
+    expect(sheets[3].practice.expectedValue).toBeCloseTo(res.massStiffness.totalMass, 6);
+    expect(sheets[5].practice.expectedValue).toBeCloseTo(res.seismicX.vteMin, 6);
+    expect(sheets[9].practice.expectedValue).toBeCloseTo(res.foundation.qtDesign, 6);
+    expect(sheets[11].practice.expectedValue).toBeCloseTo(res.massStiffness.fck + 4, 6);
+    expect(sheets[13].practice.expectedValue).toBeCloseTo(15.525, 3);
+  });
+
+  it('builds 19 narrated walkthrough scenes in TR and EN with live building values', () => {
+    const res = runTbdy2018(DEFAULT_BUILDING_INPUT);
+    const scenesTr = buildWalkthroughScenes(res, 'tr');
+    const scenesEn = buildWalkthroughScenes(res, 'en');
+
+    expect(scenesTr).toHaveLength(19);
+    expect(scenesEn).toHaveLength(19);
+    expect(scenesTr[0].narrationTr).toContain(res.location.name);
+    expect(scenesTr[1].narrationTr).toContain(res.hazard.dd2.sds.toFixed(3));
+    expect(scenesEn[1].narrationEn).toContain(res.hazard.dd2.sds.toFixed(3));
+    for (let step = 1; step <= 16; step++) {
+      expect(scenesTr.some((sc) => sc.step === step)).toBe(true);
+    }
   });
 });
