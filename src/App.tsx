@@ -25,6 +25,7 @@ import { ParameterPanel } from './components/ParameterPanel';
 import { ReportModal } from './components/ReportModal';
 import { ConceptQuiz } from './components/ConceptQuiz';
 import { TeachingBriefCard } from './components/TeachingBriefCard';
+import { FieldPhotoGallery } from './components/FieldPhotoGallery';
 import { HandCalcCard } from './components/HandCalcCard';
 import { HandCalcWorkbookModal } from './components/HandCalcWorkbookModal';
 import { WalkthroughPlayer } from './components/WalkthroughPlayer';
@@ -340,6 +341,8 @@ export function App() {
           <div data-tour="guide">
             <TeachingBriefCard step={activeStep} lang={lang} />
           </div>
+
+          <FieldPhotoGallery step={activeStep} lang={lang} />
 
           <div data-tour="stage" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {activeStep === 1 && (
