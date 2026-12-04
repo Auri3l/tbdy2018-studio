@@ -9,7 +9,7 @@ interface TeachingBriefCardProps {
 }
 
 export const TeachingBriefCard: React.FC<TeachingBriefCardProps> = ({ step, lang }) => {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const guide = TEACHING_GUIDES[step];
   if (!guide) return null;
 

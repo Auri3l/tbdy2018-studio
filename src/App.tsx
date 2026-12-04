@@ -21,6 +21,7 @@ import type { BuildingInput } from './engine';
 import { PHASES_META, STEPS_META, UI_TEXT } from './i18n/translations';
 import type { Lang } from './i18n/translations';
 import { buildWalkthroughScenes } from './data/walkthroughScenes';
+import { buildMicroLesson } from './data/microLessons';
 import { ParameterPanel } from './components/ParameterPanel';
 import { ReportModal } from './components/ReportModal';
 import { ConceptQuiz } from './components/ConceptQuiz';
@@ -29,6 +30,7 @@ import { FieldPhotoGallery } from './components/FieldPhotoGallery';
 import { HandCalcCard } from './components/HandCalcCard';
 import { HandCalcWorkbookModal } from './components/HandCalcWorkbookModal';
 import { WalkthroughPlayer } from './components/WalkthroughPlayer';
+import { StepChunkedView } from './components/StepChunkedView';
 import { Step1Hazard } from './components/steps/Step1Hazard';
 import { Step2Spectrum } from './components/steps/Step2Spectrum';
 import { Step3Classification } from './components/steps/Step3Classification';
@@ -52,7 +54,7 @@ export function App() {
   const [activeStep, setActiveStep] = useState<number>(1);
   const [lang, setLang] = useState<Lang>('tr');
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
-  const [showParams, setShowParams] = useState<boolean>(true);
+  const [showParams, setShowParams] = useState<boolean>(false);
   const [reportOpen, setReportOpen] = useState<boolean>(false);
   const [workbookOpen, setWorkbookOpen] = useState<boolean>(false);
   const [tourOpen, setTourOpen] = useState<boolean>(false);
@@ -117,6 +119,10 @@ export function App() {
   const walkthroughScenes = useMemo(
     () => buildWalkthroughScenes(result, lang),
     [result, lang]
+  );
+  const currentMicroLesson = useMemo(
+    () => buildMicroLesson(activeStep, result, input, lang),
+    [activeStep, result, input, lang]
   );
   const currentHandCalc =
     handCalcSheets.find((s) => s.step === activeStep) ?? handCalcSheets[0];
@@ -338,82 +344,92 @@ export function App() {
             </div>
           </div>
 
-          <div data-tour="guide">
-            <TeachingBriefCard step={activeStep} lang={lang} />
-          </div>
-
-          <FieldPhotoGallery step={activeStep} lang={lang} />
-
-          <div data-tour="stage" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {activeStep === 1 && (
-            <Step1Hazard input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 2 && (
-            <Step2Spectrum input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 3 && (
-            <Step3Classification input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 4 && (
-            <Step4MassStiffness input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 5 && (
-            <Step5PeriodModal input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 6 && (
-            <Step6SeismicForces input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 7 && (
-            <Step7Irregularities input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 8 && (
-            <Step8DriftPDelta input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 9 && (
-            <Step9RcDetailing input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 10 && (
-            <Step10Foundation input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 11 && (
-            <Step11SiteExecution input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 12 && (
-            <Step12ConcretePouring input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 13 && (
-            <Step13MaintenanceDurability input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 14 && (
-            <Step14DamageAssessment input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 15 && (
-            <Step15SteelStructures input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          {activeStep === 16 && (
-            <Step16TimberStructures input={input} onChange={handleInputChange} result={result} lang={lang} />
-          )}
-          </div>
-
-          <div data-tour="handcalc">
-            <HandCalcCard
-              sheet={currentHandCalc}
-              lang={lang}
-              solved={solvedHandCalcs.includes(activeStep)}
-              onSolved={() => markHandCalcSolved(activeStep)}
-              onOpenWorkbook={() => setWorkbookOpen(true)}
-            />
-          </div>
-
-          <div data-tour="quiz">
-            <ConceptQuiz
-              key={activeStep}
-              step={activeStep}
-              lang={lang}
-              solved={masteredSteps.includes(activeStep)}
-              onCorrect={() => markMastered(activeStep)}
-            />
-          </div>
+          <StepChunkedView
+            step={activeStep}
+            lang={lang}
+            lesson={currentMicroLesson}
+            tourOpen={tourOpen}
+            photoSlot={<FieldPhotoGallery step={activeStep} lang={lang} />}
+            guideSlot={
+              <div data-tour="guide">
+                <TeachingBriefCard step={activeStep} lang={lang} />
+              </div>
+            }
+            visualsSlot={
+              <div data-tour="stage" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                {activeStep === 1 && (
+                  <Step1Hazard input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 2 && (
+                  <Step2Spectrum input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 3 && (
+                  <Step3Classification input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 4 && (
+                  <Step4MassStiffness input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 5 && (
+                  <Step5PeriodModal input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 6 && (
+                  <Step6SeismicForces input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 7 && (
+                  <Step7Irregularities input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 8 && (
+                  <Step8DriftPDelta input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 9 && (
+                  <Step9RcDetailing input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 10 && (
+                  <Step10Foundation input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 11 && (
+                  <Step11SiteExecution input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 12 && (
+                  <Step12ConcretePouring input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 13 && (
+                  <Step13MaintenanceDurability input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 14 && (
+                  <Step14DamageAssessment input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 15 && (
+                  <Step15SteelStructures input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+                {activeStep === 16 && (
+                  <Step16TimberStructures input={input} onChange={handleInputChange} result={result} lang={lang} />
+                )}
+              </div>
+            }
+            handCalcSlot={
+              <div data-tour="handcalc">
+                <HandCalcCard
+                  sheet={currentHandCalc}
+                  lang={lang}
+                  solved={solvedHandCalcs.includes(activeStep)}
+                  onSolved={() => markHandCalcSolved(activeStep)}
+                  onOpenWorkbook={() => setWorkbookOpen(true)}
+                />
+              </div>
+            }
+            quizSlot={
+              <div data-tour="quiz">
+                <ConceptQuiz
+                  key={activeStep}
+                  step={activeStep}
+                  lang={lang}
+                  solved={masteredSteps.includes(activeStep)}
+                  onCorrect={() => markMastered(activeStep)}
+                />
+              </div>
+            }
+          />
 
           <div className="step-footer-nav">
             <button

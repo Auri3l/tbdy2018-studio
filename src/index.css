@@ -1515,3 +1515,408 @@ a:hover {
   line-height: 1.55;
   color: var(--text-secondary);
 }
+
+/* =========================================================
+   Progressive Chunked Learning Shell (StepChunkedView)
+   ========================================================= */
+.chunk-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chunk-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chunk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.chunk-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  padding: 5px 11px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.chunk-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.chunk-tab.completed {
+  color: var(--text-secondary);
+}
+
+.chunk-tab.active {
+  background: var(--accent-soft);
+  border-color: rgba(95, 155, 101, 0.35);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.chunk-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chunk-mode-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.chunk-mode-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.chunk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chunk-body-full {
+  gap: 22px;
+}
+
+.chunk-hook {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  padding: 13px 16px;
+}
+
+.chunk-hook p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: var(--text-heading);
+}
+
+.chunk-guide-collapse {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chunk-guide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chunk-guide-toggle:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text-heading);
+}
+
+.chunk-guide-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.chunk-next-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* =========================================================
+   Single-Operation Micro-Step Stage (MicroStepStage)
+   ========================================================= */
+.micro-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.micro-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.micro-progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.micro-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.micro-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.micro-dot:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.micro-dot.done {
+  background: var(--accent-soft);
+  border-color: rgba(95, 155, 101, 0.35);
+  color: var(--accent-strong);
+}
+
+.micro-dot.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.micro-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.micro-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.micro-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text-heading);
+}
+
+.micro-question {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.micro-setup {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.micro-setup-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.micro-setup p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.micro-calc-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+.micro-calc-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.micro-calc-formula,
+.micro-calc-sub {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.micro-calc-sub {
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  color: var(--text-secondary);
+}
+
+.micro-takeaway {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(95, 155, 101, 0.25);
+  border-radius: 3px;
+  padding: 11px 14px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.micro-takeaway-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.micro-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.micro-finish-btn {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+[data-theme='dark'] .chunk-tab.active,
+[data-theme='dark'] .micro-dot.done {
+  border-color: rgba(111, 176, 117, 0.4);
+}
+
+[data-theme='dark'] .micro-takeaway {
+  border-color: rgba(111, 176, 117, 0.3);
+}
+
+[data-theme='dark'] .micro-finish-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #141714;
+}
+
+[data-theme='dark'] .micro-finish-btn:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #141714;
+}
+
+@media (max-width: 720px) {
+  .micro-card {
+    padding: 16px 15px;
+  }
+  .micro-title {
+    font-size: 21px;
+  }
+  .micro-calc-box {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .micro-calc-box .formula-result {
+    justify-self: start;
+  }
+  .chunk-next-bar,
+  .micro-nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media print {
+  .chunk-topbar,
+  .chunk-next-bar,
+  .micro-nav {
+    display: none !important;
+  }
+}
