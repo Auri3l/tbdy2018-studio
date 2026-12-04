@@ -37,7 +37,7 @@ export const TeachingBriefCard: React.FC<TeachingBriefCardProps> = ({ step, lang
         }}
         onClick={() => setOpen((o) => !o)}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 13 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-serif)', fontWeight: 500, fontSize: 16, color: 'var(--text-heading)' }}>
           <BookOpen size={15} color="var(--cyan)" />
           <span>{isTr ? 'Mühendislik Öğrenme Rehberi — Ne, Neden, Nasıl?' : 'Engineering Teaching Guide — Concept, Workflow & Pitfalls'}</span>
         </div>
@@ -53,14 +53,14 @@ export const TeachingBriefCard: React.FC<TeachingBriefCardProps> = ({ step, lang
             style={{
               background: 'var(--bg-card)',
               border: '1px solid var(--border)',
-              borderRadius: 7,
-              padding: '9px 11px',
+              borderRadius: 3,
+              padding: '10px 12px',
             }}
           >
-            <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--cyan)', marginBottom: 4, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', color: 'var(--cyan)', marginBottom: 5, textTransform: 'uppercase' }}>
               {isTr ? 'Temel Mantık' : 'Core Concept'}
             </div>
-            <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.48 }}>
+            <div style={{ fontFamily: 'var(--font-serif)', fontSize: 14.5, color: 'var(--text-secondary)', lineHeight: 1.52 }}>
               {concept}
             </div>
           </div>
@@ -69,11 +69,11 @@ export const TeachingBriefCard: React.FC<TeachingBriefCardProps> = ({ step, lang
             style={{
               background: 'var(--bg-card)',
               border: '1px solid var(--border)',
-              borderRadius: 7,
-              padding: '9px 11px',
+              borderRadius: 3,
+              padding: '10px 12px',
             }}
           >
-            <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-strong)', marginBottom: 4, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', color: 'var(--accent-strong)', marginBottom: 5, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 4 }}>
               <ListChecks size={12} /> {isTr ? 'Uygulama Akışı' : 'Step-by-Step Workflow'}
             </div>
             <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
@@ -87,11 +87,11 @@ export const TeachingBriefCard: React.FC<TeachingBriefCardProps> = ({ step, lang
             style={{
               background: 'var(--bg-card)',
               border: '1px solid var(--border)',
-              borderRadius: 7,
-              padding: '9px 11px',
+              borderRadius: 3,
+              padding: '10px 12px',
             }}
           >
-            <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--warn)', marginBottom: 4, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', color: 'var(--warn)', marginBottom: 5, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 4 }}>
               <AlertTriangle size={12} /> {isTr ? 'Saha & Proje Tuzakları' : 'Common Traps'}
             </div>
             <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>

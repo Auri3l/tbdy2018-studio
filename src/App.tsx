@@ -50,7 +50,7 @@ export function App() {
   const [activeScenarioId, setActiveScenarioId] = useState<string>('tuzla_ref');
   const [activeStep, setActiveStep] = useState<number>(1);
   const [lang, setLang] = useState<Lang>('tr');
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [showParams, setShowParams] = useState<boolean>(true);
   const [reportOpen, setReportOpen] = useState<boolean>(false);
   const [workbookOpen, setWorkbookOpen] = useState<boolean>(false);
@@ -188,7 +188,7 @@ export function App() {
       {/* Top Bar */}
       <header className="topbar">
         <div className="topbar-brand">
-          <div className="brand-badge">18</div>
+          <div className="brand-badge">§18</div>
           <div>
             <div className="brand-title">{t.appTitle}</div>
             <div className="brand-sub">{t.appSub}</div>
@@ -278,19 +278,10 @@ export function App() {
       {/* Main Workspace */}
       <div className={`workspace-grid ${showParams ? 'with-params' : ''}`}>
         {/* Left Stepper grouped by 4 Lifecycle Phases */}
-        <nav className="stepper-sidebar" aria-label="TBDY 2018 Steps" style={{ overflowY: 'auto', maxHeight: 'calc(100vh - 57px)' }}>
+        <nav className="stepper-sidebar" aria-label="TBDY 2018 Steps" style={{ overflowY: 'auto', maxHeight: 'calc(100vh - 60px)' }}>
           {PHASES_META.map((phase) => (
-            <div key={phase.id} style={{ marginBottom: 6 }}>
-              <div
-                style={{
-                  fontSize: 10,
-                  fontWeight: 700,
-                  letterSpacing: '0.06em',
-                  color: 'var(--accent-strong)',
-                  padding: '6px 8px 3px',
-                  textTransform: 'uppercase',
-                }}
-              >
+            <div key={phase.id} style={{ marginBottom: 10 }}>
+              <div className="stepper-phase-label">
                 {isTr ? phase.titleTr : phase.titleEn}
               </div>
               {STEPS_META.filter((s) => s.phase === phase.id).map((step) => {
